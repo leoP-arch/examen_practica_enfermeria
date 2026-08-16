@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Examen Avanzado de Enfermería</title>
+    <!-- Referencia al archivo CSS externo -->
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <div id="loading-overlay">
+        <div class="spinner"></div>
+        <h2>Enviando respuestas...</h2>
+        <p>Por favor no cierre la ventana.</p>
+    </div>
+
+    <div class="container" id="exam-container">
+        <header>
+            <h1>Evaluación de Alta Dificultad en Enfermería</h1>
+            <p>Bases Normativas (NOM-019), Teoría de Florence Nightingale y Modelo del Cuidado de Enfermería</p>
+        </header>
+
+        <div class="instructions">
+            <strong>Instrucciones:</strong> El siguiente examen consta de 105 reactivos de alta complejidad, diseñados para evaluar el análisis crítico, la toma de decisiones clínicas y el conocimiento profundo de la normatividad, teoría y metodología del cuidado. Seleccione la opción correcta para cada caso. Al finalizar, haga clic en "Enviar Examen". <strong>Nota: Su calificación será enviada directamente al administrador, usted no verá el resultado final.</strong>
+        </div>
+
+        <form id="exam-form">
+            <!-- Hidden inputs for Web3Forms -->
+            <input type="hidden" name="access_key" value="f0db6ac5-1491-4065-8291-98102a5e1b0a">
+            <input type="hidden" name="subject" value="Nuevo Examen de Enfermería Completado">
+            <!-- We will inject the calculated score here before sending -->
+            <input type="hidden" name="calificacion_final" id="score-input" value="">
+            <input type="hidden" name="respuestas_detalladas" id="details-input" value="">
+
+            <div class="user-info">
+                <h2 style="margin-top: 0; color: var(--primary-color);">Datos del Evaluado</h2>
+                <div class="form-group">
+                    <label for="nombre">Nombre Completo:</label>
+                    <input type="text" id="nombre" name="Nombre_Evaluado" required placeholder="Escriba su nombre completo">
+                </div>
+                <div class="form-group">
+                    <label for="email">Correo Electrónico:</label>
+                    <input type="email" id="email" name="Email_Evaluado" required placeholder="Escriba su correo electrónico">
+                </div>
+                <div class="form-group">
+                    <label for="institucion">Institución o Matrícula:</label>
+                    <input type="text" id="institucion" name="Institucion_Matricula" required placeholder="Escriba su institución o matrícula">
+                </div>
+            </div>
+
+            <div id="questions-container">
+                <!-- Questions will be injected here by JS -->
+            </div>
+
+            <button type="submit" class="submit-btn" id="submit-btn">Enviar Examen</button>
+        </form>
+    </div>
+
+    <div class="container" id="success-message">
+        <h2>¡Examen Enviado con Éxito!</h2>
+        <p>Tus respuestas han sido registradas y enviadas al administrador para su evaluación.</p>
+        <p>Gracias por participar.</p>
+    </div>
+
+    <!-- Referencia al archivo JS externo -->
+    <script src="script.js"></script>
+</body>
+</html>
